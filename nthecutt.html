@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N' the Cutt — West Covina Barber Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17181A;
+    --ink-soft:#232427;
+    --cream:#EFE6D2;
+    --cream-dim:#E3D8BE;
+    --red:#9E2B25;
+    --red-bright:#B8362D;
+    --blue:#1D4F6B;
+    --gold:#C6952B;
+    --gold-soft:#dcb861;
+    --line: rgba(239,230,210,0.14);
+    --line-dark: rgba(23,24,26,0.12);
+    --radius-sm: 4px;
+    --radius-md: 10px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Fraunces', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.03em;
+    font-weight:400;
+    margin:0;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  ::selection{ background:var(--gold); color:var(--ink); }
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 clamp(20px, 5vw, 56px);
+  }
+
+  /* ---------- Barber pole signature ---------- */
+  .pole{
+    width:100%;
+    height:100%;
+    border-radius:999px;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--red) 0 22px,
+      var(--cream) 22px 44px,
+      var(--blue) 44px 66px,
+      var(--cream) 66px 88px
+    );
+    background-size: 140% 140%;
+    animation: pole-spin 4.5s linear infinite;
+    box-shadow: inset 0 0 0 3px rgba(0,0,0,0.25), 0 10px 30px rgba(0,0,0,0.4);
+  }
+  @keyframes pole-spin{
+    from{ background-position: 0 0; }
+    to{ background-position: -176px 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pole{ animation:none; }
+  }
+
+  .pole-icon{
+    width:22px;height:22px;border-radius:999px;flex:none;
+    background: repeating-linear-gradient(45deg, var(--red) 0 5px, var(--cream) 5px 10px, var(--blue) 10px 15px, var(--cream) 15px 20px);
+    box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.3);
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(23,24,26,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:1.5rem;
+    letter-spacing:0.06em;
+    text-decoration:none;
+  }
+  .nav-links{
+    display:flex; align-items:center; gap:34px;
+    list-style:none; margin:0; padding:0;
+    font-size:0.92rem;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color: var(--cream-dim);
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .nav-links a:hover{ color:var(--gold-soft); border-color:var(--gold-soft); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.04em;
+    text-decoration:none;
+    border-radius:var(--radius-sm);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition: transform .15s ease, background .2s, color .2s, border-color .2s;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn-gold{ background:var(--gold); color:var(--ink); }
+  .btn-gold:hover{ background:var(--gold-soft); }
+  .btn-outline{ border-color: var(--line); color:var(--cream); }
+  .btn-outline:hover{ border-color:var(--gold-soft); color:var(--gold-soft); }
+
+  .nav-cta{ display:flex; gap:12px; align-items:center; }
+
+  .menu-toggle{
+    display:none;
+    background:none; border:1px solid var(--line); color:var(--cream);
+    width:40px;height:40px;border-radius:var(--radius-sm);
+    font-size:1.1rem; cursor:pointer;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: clamp(48px,8vw,96px) 0 clamp(56px,9vw,110px);
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.35fr 0.55fr;
+    gap: clamp(30px, 6vw, 70px);
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--gold-soft);
+  }
+  .hero h1{
+    font-size:clamp(3.4rem, 9vw, 6.4rem);
+    line-height:0.92;
+    color:var(--cream);
+  }
+  .hero h1 span{ color:var(--red-bright); }
+  .hero-sub{
+    max-width:46ch;
+    font-size:1.18rem;
+    line-height:1.55;
+    color:var(--cream-dim);
+    margin:22px 0 34px;
+  }
+
+  .rating-row{
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    margin-bottom:30px;
+  }
+  .rating-score{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:2.2rem;
+    color:var(--gold-soft);
+  }
+  .stars{ letter-spacing:2px; color:var(--gold-soft); font-size:1rem; }
+  .rating-count{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--cream-dim); }
+
+  .status-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--cream-dim);
+  }
+  .status-dot{
+    width:8px;height:8px;border-radius:999px; background:var(--red-bright);
+    box-shadow:0 0 0 3px rgba(158,43,37,0.25);
+  }
+
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  .hero-art{
+    display:flex; justify-content:center; align-items:center; height:100%;
+  }
+  .pole-frame{
+    width:min(180px, 60%);
+    aspect-ratio: 1 / 3.1;
+    position:relative;
+    padding:16px 16px;
+  }
+  .pole-cap{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:78%; height:14%;
+    background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+    border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    z-index:2;
+  }
+  .pole-cap.top{ top:0; }
+  .pole-cap.bottom{ bottom:0; }
+  .pole-frame .pole{ margin:6% 0; height:88%; }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: clamp(56px,9vw,104px) 0; }
+  .section-cream{ background:var(--cream); color:var(--ink); }
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:24px; flex-wrap:wrap;
+    margin-bottom: clamp(32px,5vw,54px);
+  }
+  .section-head h2{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+  }
+  .section-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+  }
+  .section-cream .section-eyebrow{ color:var(--red); }
+  .section-ink .section-eyebrow, .hero .section-eyebrow{ color:var(--gold-soft); }
+
+  /* ---------- Quote strip ---------- */
+  .quote-strip{
+    padding: 30px 0;
+    border-bottom:1px solid var(--line);
+    background: var(--ink-soft);
+  }
+  .quote-strip-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .quote-strip-grid p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1rem;
+    line-height:1.55;
+    color:var(--cream-dim);
+    margin:0;
+    padding-left:16px;
+    border-left:2px solid var(--gold);
+  }
+  @media (max-width:880px){
+    .quote-strip-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- Story ---------- */
+  .story-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(30px, 6vw, 64px);
+    align-items:start;
+  }
+  .pull-quote{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(1.5rem, 2.6vw, 2rem);
+    line-height:1.35;
+    border-left:4px solid var(--red);
+    padding-left:26px;
+    margin:0 0 26px;
+  }
+  .story-copy p{
+    font-size:1.06rem;
+    line-height:1.7;
+    color:#3a3630;
+    max-width:56ch;
+  }
+  .fact-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+    margin-top:40px;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+  }
+  .fact{
+    background:var(--cream);
+    padding:22px 20px;
+  }
+  .fact .mono{
+    display:block; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--red); margin-bottom:8px;
+  }
+  .fact strong{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:1.7rem;
+    display:block;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- Reviews ---------- */
+  .rev-top{
+    display:grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap:clamp(30px,6vw,60px);
+    margin-bottom:56px;
+    align-items:center;
+  }
+  .rev-score-block{
+    display:flex; align-items:baseline; gap:18px;
+  }
+  .rev-score-block .big{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:5.6rem;
+    color:var(--gold-soft);
+    line-height:1;
+  }
+  .rev-score-meta .stars{ font-size:1.3rem; }
+  .rev-score-meta .rating-count{ display:block; margin-top:6px; }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .tag{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--cream-dim);
+  }
+  .tag b{ color:var(--gold-soft); font-weight:500; }
+
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .review-card{
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:26px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .reviewer{
+    display:flex; align-items:center; gap:12px;
+  }
+  .avatar{
+    width:42px;height:42px;border-radius:999px;
+    background:linear-gradient(135deg, var(--red), var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:1.1rem; color:var(--cream); flex:none;
+  }
+  .reviewer-name{ font-size:0.95rem; font-weight:600; font-family:'Fraunces',serif; }
+  .reviewer-meta{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--cream-dim); margin-top:2px; }
+  .review-card .stars{ font-size:0.9rem; }
+  .review-card p{
+    font-size:0.98rem; line-height:1.6; color:var(--cream-dim); margin:0;
+  }
+  .review-card .when{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--gold-soft);
+    margin-top:auto;
+  }
+
+  /* ---------- Visit ---------- */
+  .visit-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:clamp(30px,6vw,60px);
+    align-items:stretch;
+  }
+  .map-card{
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    border:1px solid var(--line-dark);
+    min-height:340px;
+    position:relative;
+    background:
+      linear-gradient(0deg, rgba(23,24,26,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23,24,26,0.06) 1px, transparent 1px),
+      var(--cream-dim);
+    background-size:34px 34px;
+  }
+  .map-card .pin{
+    position:absolute; left:50%; top:44%; transform:translate(-50%,-100%);
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .pin-drop{
+    width:34px;height:34px;border-radius:50% 50% 50% 0;
+    background:var(--red);
+    transform:rotate(-45deg);
+    box-shadow:0 8px 16px rgba(0,0,0,0.25);
+  }
+  .pin-drop::after{
+    content:"";
+    position:absolute; inset:9px;
+    background:var(--cream);
+    border-radius:50%;
+  }
+  .pin-label{
+    margin-top:12px;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    padding:6px 12px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .map-card .cross{
+    position:absolute; inset:0;
+  }
+  .road{
+    position:absolute; background:rgba(23,24,26,0.14);
+  }
+  .road.h{ height:10px; left:0; right:0; top:58%; }
+  .road.v{ width:10px; top:0; bottom:0; left:36%; }
+
+  .visit-info{
+    display:flex; flex-direction:column; gap:26px;
+  }
+  .info-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .info-row:last-child{ border-bottom:none; }
+  .info-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--red);
+    width:120px; flex:none;
+  }
+  .info-value{ font-size:1.02rem; line-height:1.6; color:#2c2924; }
+  .info-value a{ text-decoration:underline; text-decoration-color:var(--red); text-underline-offset:3px; }
+
+  .visit-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-top:6px; }
+  .btn-dark{ background:var(--ink); color:var(--cream); }
+  .btn-dark:hover{ background:#000; }
+  .btn-outline-dark{ border-color:rgba(23,24,26,0.3); color:var(--ink); }
+  .btn-outline-dark:hover{ border-color:var(--red); color:var(--red); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .foot-brand{ display:flex; align-items:center; gap:10px; font-family:'Bebas Neue',sans-serif; font-size:1.15rem; }
+  footer .mono{ font-size:0.75rem; color:var(--cream-dim); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; }
+    .pole-frame{ width:120px; margin:0 auto 12px; }
+    .story-grid, .visit-grid, .rev-top{ grid-template-columns:1fr; }
+    .review-grid{ grid-template-columns:1fr; }
+    .fact-strip{ grid-template-columns:1fr; }
+    .nav-links, .nav-cta .btn-outline{ display:none; }
+    .menu-toggle{ display:block; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <span class="pole-icon"></span>
+      N' THE CUTT
+    </a>
+    <ul class="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-outline" href="tel:+16268513333">(626) 851-3333</a>
+      <a class="btn btn-gold" href="#visit">Get Directions</a>
+    </div>
+    <button class="menu-toggle" aria-label="Open menu" id="menuToggle">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">West Covina, CA · Sunset Parkway Mall</div>
+        <h1>N' THE<br><span>CUTT</span></h1>
+        <p class="hero-sub">A family barbershop that's kept this stretch of Covina Parkway looking sharp since the late 1980s. Same two barbers. Same neighborhood. Great cutts, great people.</p>
+
+        <div class="rating-row">
+          <span class="rating-score mono">4.9</span>
+          <span class="stars">★★★★★</span>
+          <span class="rating-count">149 Google reviews</span>
+          <span class="status-pill"><span class="status-dot"></span>Closed · Opens 10 AM Tue</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="tel:+16268513333">Call (626) 851-3333</a>
+          <a class="btn btn-outline" href="#visit">Directions &amp; Hours</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="pole-frame">
+          <div class="pole-cap top"></div>
+          <div class="pole"></div>
+          <div class="pole-cap bottom"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE STRIP -->
+  <section class="quote-strip">
+    <div class="wrap">
+      <div class="quote-strip-grid">
+        <p>&ldquo;Great Service, Great People, Great Cutt&rdquo;</p>
+        <p>&ldquo;Good old fashioned black barber shop with family vibes&rdquo;</p>
+        <p>&ldquo;In the cut, but the barbers do right by you for a good price&rdquo;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="section-cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">The Story</div>
+          <h2>Forty years in the chair together.</h2>
+        </div>
+      </div>
+
+      <div class="story-grid">
+        <div>
+          <p class="pull-quote">"Good old fashioned black barber shop with family vibes."</p>
+        </div>
+        <div class="story-copy">
+          <p>The two owners met as young barbers more than forty years ago, cutting hair together at a shop near Amar Road. By the late 1980s they'd struck out on their own — and opened the doors at Sunset Parkway Mall. One of their very first regulars back then still sits in the chair today.</p>
+          <p>Regulars who've moved away still drive back and bring their kids in. It isn't fancy — it's consistent, it's personal, and the same faces have been running clippers here for decades.</p>
+
+          <div class="fact-strip">
+            <div class="fact">
+              <span class="mono">Since</span>
+              <strong>Late 1980s</strong>
+            </div>
+            <div class="fact">
+              <span class="mono">Open</span>
+              <strong>Tue – Sat</strong>
+            </div>
+            <div class="fact">
+              <span class="mono">Booking</span>
+              <strong>Online Available</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="rev-top">
+        <div class="rev-score-block">
+          <span class="big mono">4.9</span>
+          <div class="rev-score-meta">
+            <div class="stars">★★★★★</div>
+            <span class="rating-count">Based on 149 reviews</span>
+          </div>
+        </div>
+        <div>
+          <div class="section-eyebrow" style="margin-bottom:14px;">What people mention</div>
+          <div class="tags">
+            <span class="tag"><b>barbers</b> · 5</span>
+            <span class="tag"><b>haircut</b> · 5</span>
+            <span class="tag"><b>vibe</b> · 6</span>
+            <span class="tag"><b>cut</b> · 3</span>
+            <span class="tag"><b>people</b> · 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="reviewer">
+            <div class="avatar">DJ</div>
+            <div>
+              <div class="reviewer-name">Dwight Jones</div>
+              <div class="reviewer-meta">Local Guide · 350 reviews</div>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p>Recalls the owners as barbers he met forty years ago, still cutting together, still busy — with online booking now available Tuesday through Saturday.</p>
+          <div class="when mono">2 years ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="reviewer">
+            <div class="avatar">NK</div>
+            <div>
+              <div class="reviewer-name">Navoeun Kheng</div>
+              <div class="reviewer-meta">Local Guide · 22 reviews</div>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p>A ten-year regular who moved away but still brings his son back for a cut. No frills, just good, reliable service from people who are genuinely nice.</p>
+          <div class="when mono">5 years ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="reviewer">
+            <div class="avatar">YW</div>
+            <div>
+              <div class="reviewer-name">YO W</div>
+              <div class="reviewer-meta">Local Guide · 15 reviews</div>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p>Loves the friendly atmosphere and the music. Goes to Dedrick specifically — professional, easy to talk to, and patient in the chair.</p>
+          <div class="when mono">4 years ago</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" class="section-cream">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Visit</div>
+          <h2>Find your way to the chair.</h2>
+        </div>
+      </div>
+
+      <div class="visit-grid">
+        <div class="map-card">
+          <div class="cross">
+            <div class="road h"></div>
+            <div class="road v"></div>
+          </div>
+          <div class="pin">
+            <div class="pin-drop"></div>
+            <div class="pin-label">N' the Cutt</div>
+          </div>
+        </div>
+
+        <div class="visit-info">
+          <div class="info-row">
+            <div class="info-label">Address</div>
+            <div class="info-value">1319 W Covina Pkwy<br>West Covina, CA 91790<br><span class="mono" style="font-size:0.78rem;color:#7a7468;">Inside Sunset Parkway Mall</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Hours</div>
+            <div class="info-value">Tuesday – Saturday<br>Opens 10 AM · Closed Sun &amp; Mon</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Phone</div>
+            <div class="info-value"><a href="tel:+16268513333">(626) 851-3333</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Online</div>
+            <div class="info-value"><a href="https://lusx.top" target="_blank" rel="noopener">lusx.top</a></div>
+          </div>
+
+          <div class="visit-actions">
+            <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=1319+W+Covina+Pkwy+West+Covina+CA+91790" target="_blank" rel="noopener">Get Directions</a>
+            <a class="btn btn-outline-dark" href="tel:+16268513333">Call Shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><span class="pole-icon"></span> N' THE CUTT</div>
+    <span class="mono">1319 W Covina Pkwy · West Covina, CA · (626) 851-3333</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '74px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'rgba(23,24,26,0.98)';
+    navLinks.style.padding = '20px 24px';
+    navLinks.style.gap = '18px';
+  });
+</script>
+
+</body>
+</html>
